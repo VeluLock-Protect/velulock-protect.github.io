@@ -156,7 +156,7 @@ footer img{height:36px;filter:invert(1)}
 .lf[hidden]{display:none}
 .lf{display:grid;gap:14px;background:none;padding:0;color:var(--tx)}
 .lf label{color:var(--tx)}
-.lf input:not([type=checkbox]),.lf textarea{width:100%;background:var(--bg);color:var(--tx);border-color:var(--line)}
+.lf input:not([type=checkbox]):not([type=radio]),.lf textarea{width:100%;background:var(--bg);color:var(--tx);border-color:var(--line)}
 .g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
 .decl{background:var(--bg);border-left:4px solid var(--y);padding:14px 16px;border-radius:6px;font-size:16px}
 .decl.warn{border-left-color:var(--red)}
@@ -167,7 +167,7 @@ fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}legend{font-weight:600
 .lf select{width:100%;background:var(--bg);color:var(--tx);border-color:var(--line)}
 .chk input[type=radio]{border-radius:50%}
 .chk{display:flex;gap:10px;align-items:flex-start;font-weight:600}
-.chk input{width:22px;height:22px;min-height:0;margin-top:2px;flex:none;accent-color:#17110d}
+.chk input{width:22px!important;height:22px;padding:0;min-height:0;margin-top:2px;flex:none;accent-color:#17110d}
 .sig{font:italic 600 20px "Source Sans 3",serif}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .hint{margin:0;color:var(--mut)}
@@ -291,7 +291,7 @@ fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}legend{font-weight:600
       <h3>Erklärung</h3>
       <p class="decl2">Ich habe Interesse an VeluLock. Wenn die Falle die oben beschriebenen Eigenschaften erfüllt und zu einem Preis von höchstens <input id="lo-preis" class="inl" type="number" min="0" inputmode="numeric" required aria-label="Höchstpreis in Euro"> € pro Falle erhältlich ist, beabsichtige ich, <input id="lo-anzahl" class="inl" type="number" min="1" inputmode="numeric" required aria-label="Anzahl Fallen"> Falle(n) zu kaufen oder für eine Saison zu mieten.</p>
       <label>Gewünschter Einsatz ab*<select id="lo-einsatz" required><option value="">Bitte wählen</option><option>Frühjahr 2027</option><option>Sommer 2027</option><option>2028 oder später</option></select></label>
-      <label class="chk"><input id="lo-pilot" type="checkbox"> Ich würde außerdem im Frühjahr 2027 eine Falle als Pilot an meinem Stand testen und Rückmeldung geben.</label>
+      <label class="chk"><input id="lo-pilot" type="checkbox"><span>Ich würde außerdem im Frühjahr 2027 eine Falle als Pilot an meinem Stand testen und Rückmeldung geben.</span></label>
       <h3>Angaben zur Person</h3>
       <div class="g2">
         <label>Vor- und Nachname*<input id="lo-name" autocomplete="name" required></label>
@@ -307,10 +307,10 @@ fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}legend{font-weight:600
       <div class="decl warn"><b>Diese Erklärung ist unverbindlich.</b> Sie ist kein Vertrag und begründet keine Pflicht zu kaufen, zu mieten oder zu zahlen. Sie kann jederzeit formlos per Mail an velulock@gmail.com zurückgenommen werden.</div>
       <p class="hint" style="color:var(--tx)">Mit Ihrer Erklärung zeigen wir Förderstellen, Partnern und möglichen Investoren, dass Imkerinnen und Imker eine selektive Falle brauchen. Wir verwenden Ihre Angaben nur für das Projekt VeluLock und geben sie nicht zu Werbezwecken weiter.</p>
       <fieldset><legend>Wie dürfen wir Ihre Erklärung zeigen?*</legend>
-        <label class="chk"><input type="radio" name="zeigen" id="lo-z1" value="mit Name und Imkerei/Organisation" required> mit Name und Imkerei/Organisation</label>
-        <label class="chk"><input type="radio" name="zeigen" id="lo-z2" value="nur anonym"> nur anonym, zum Beispiel „Imkerei aus Baden, 40 Völker“</label>
+        <label class="chk"><input type="radio" name="zeigen" id="lo-z1" value="mit Name und Imkerei/Organisation" required><span>mit Name und Imkerei/Organisation</span></label>
+        <label class="chk"><input type="radio" name="zeigen" id="lo-z2" value="nur anonym"><span>nur anonym, zum Beispiel „Imkerei aus Baden, 40 Völker“</span></label>
       </fieldset>
-      <label class="chk"><input id="lo-ds" type="checkbox" required> Ich bin einverstanden, dass VeluLock Protect meine Angaben zu diesem Zweck speichert und mich dazu per Mail kontaktiert. Einwilligung widerrufbar an velulock@gmail.com. <a href="datenschutz.html#absicht">Datenschutzerklärung</a>*</label>
+      <label class="chk"><input id="lo-ds" type="checkbox" required><span>Ich bin einverstanden, dass VeluLock Protect meine Angaben zu diesem Zweck speichert und mich dazu per Mail kontaktiert. Einwilligung widerrufbar an velulock@gmail.com. <a href="datenschutz.html#absicht">Datenschutzerklärung</a>*</span></label>
       <div class="g2">
         <label>Ort, Datum*<input id="lo-ortdatum" required></label>
         <label>Unterschrift: vollständiger Name*<input id="lo-sig" required class="sig"></label>
