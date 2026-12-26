@@ -147,6 +147,33 @@ footer img{height:36px;filter:invert(1)}
  form{padding:20px}
  footer .w{flex-direction:column;gap:6px}
 }
+/* loi */
+.loi{background:var(--card);border-radius:12px;padding:clamp(18px,3vw,32px);margin-top:28px;max-width:860px}
+.tabs{display:flex;gap:6px;background:light-dark(#efe5cc,#2c231d);padding:5px;border-radius:10px;margin-bottom:18px}
+.tabs button{flex:1;background:none;color:var(--tx);font:700 16px Archivo,sans-serif;padding:12px;min-height:44px;border-radius:7px}
+.tabs button[aria-selected=true]{background:var(--ink);color:#fff}
+:root[data-theme=dark] .tabs button[aria-selected=true]{background:var(--y);color:var(--ink)}
+.lf[hidden]{display:none}
+.lf{display:grid;gap:14px;background:none;padding:0;color:var(--tx)}
+.lf label{color:var(--tx)}
+.lf input:not([type=checkbox]),.lf textarea{width:100%;background:var(--bg);color:var(--tx);border-color:var(--line)}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+.decl{background:var(--bg);border-left:4px solid var(--y);padding:14px 16px;border-radius:6px;font-size:16px}
+.decl.warn{border-left-color:var(--red)}
+.lf h3{margin:8px 0 0}
+.decl2{margin:0;line-height:2.2}
+.inl{display:inline-block;width:5.5em!important;min-height:40px;padding:6px 8px;margin:0 4px;text-align:center}
+fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}legend{font-weight:600;font-size:15px;margin-bottom:6px}
+.lf select{width:100%;background:var(--bg);color:var(--tx);border-color:var(--line)}
+.chk input[type=radio]{border-radius:50%}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:600}
+.chk input{width:22px;height:22px;min-height:0;margin-top:2px;flex:none;accent-color:#17110d}
+.sig{font:italic 600 20px "Source Sans 3",serif}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.hint{margin:0;color:var(--mut)}
+.lf .btn{justify-self:start;color:var(--tx);border-color:var(--tx)}
+.st{margin:0;font-weight:600}.st.ok{color:#2f7d32}.st.err{color:var(--red)}
+.lf button[type=submit]{justify-self:stretch}
 </style>
 </head>
 <body>
@@ -158,6 +185,7 @@ footer img{height:36px;filter:invert(1)}
     <a href="#fuer-wen">Für wen</a>
     <a href="#team">Team</a>
     <a href="#umfrage">Umfrage</a>
+    <a href="#unterstuetzen">Unterstützen</a>
     <a class="cta" href="#kontakt">Vormerken</a>
   </div>
   <button class="burger" id="burger" aria-label="Menü öffnen" aria-expanded="false" aria-controls="links"><span></span><span></span><span></span></button>
@@ -249,6 +277,65 @@ footer img{height:36px;filter:invert(1)}
   <p class="draft" style="margin-top:14px">Die Umfrage läuft über Google Forms und öffnet sich in einem neuen Fenster. Hinweise dazu in der <a href="datenschutz.html#umfrage">Datenschutzerklärung</a>.</p>
 </div></section>
 
+<section id="unterstuetzen"><div class="w">
+  <h2>Unterstützen Sie VeluLock mit einer Absichtserklärung</h2>
+  <p class="lead">Mit einer unverbindlichen Absichtserklärung (Letter of Intent) zeigen Sie, dass Sie VeluLock bei passendem Preis kaufen oder mieten würden. Sie verpflichtet Sie zu nichts. Uns hilft sie enorm gegenüber Förderstellen, Partnern und möglichen Investoren.</p>
+  <div class="loi rv">
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" id="t-on" aria-selected="true" aria-controls="p-on">Online ausfüllen</button>
+      <button type="button" role="tab" id="t-up" aria-selected="false" aria-controls="p-up">PDF hochladen</button>
+    </div>
+    <form id="p-on" class="lf" role="tabpanel" aria-labelledby="t-on">
+      <p class="hint">Dauert zwei Minuten, Drucken und Scannen entfallen. Pflichtfelder sind mit * markiert.</p>
+      <div class="decl">VeluLock ist eine Lebendfalle gegen die Asiatische Hornisse (Vespa velutina). Eine Kamera erkennt, ob eine Asiatische Hornisse hineinfliegt. Nur sie wird zurückgehalten, andere Insekten wie Honigbienen, Wespen und die Europäische Hornisse kommen lebend wieder frei. Die Falle läuft mit Solarstrom. VeluLock Protect ist ein Gründungsteam aus Nordrhein-Westfalen und plant den Verkaufsstart für 2027.</div>
+      <h3>Erklärung</h3>
+      <p class="decl2">Ich habe Interesse an VeluLock. Wenn die Falle die oben beschriebenen Eigenschaften erfüllt und zu einem Preis von höchstens <input id="lo-preis" class="inl" type="number" min="0" inputmode="numeric" required aria-label="Höchstpreis in Euro"> € pro Falle erhältlich ist, beabsichtige ich, <input id="lo-anzahl" class="inl" type="number" min="1" inputmode="numeric" required aria-label="Anzahl Fallen"> Falle(n) zu kaufen oder für eine Saison zu mieten.</p>
+      <label>Gewünschter Einsatz ab*<select id="lo-einsatz" required><option value="">Bitte wählen</option><option>Frühjahr 2027</option><option>Sommer 2027</option><option>2028 oder später</option></select></label>
+      <label class="chk"><input id="lo-pilot" type="checkbox"> Ich würde außerdem im Frühjahr 2027 eine Falle als Pilot an meinem Stand testen und Rückmeldung geben.</label>
+      <h3>Angaben zur Person</h3>
+      <div class="g2">
+        <label>Vor- und Nachname*<input id="lo-name" autocomplete="name" required></label>
+        <label>Imkerei oder Organisation<input id="lo-org" autocomplete="organization"></label>
+        <label>Ich bin*<select id="lo-rolle" required><option value="">Bitte wählen</option><option>Hobbyimker/in</option><option>Nebenerwerb</option><option>Haupterwerb</option><option>Verein oder Lehrbienenstand</option><option>Behörde/Kommune/Naturschutz</option><option>Sonstiges</option></select></label>
+        <label>Anzahl Bienenvölker<input id="lo-voelker" type="number" min="0" inputmode="numeric"></label>
+        <label>Postleitzahl und Ort*<input id="lo-plzort" autocomplete="address-level2" required></label>
+        <label>Land*<select id="lo-land" required><option>Deutschland</option><option>Luxemburg</option><option>Frankreich</option><option>Schweiz</option><option>Österreich</option><option>Belgien</option><option>Niederlande</option><option>anderes Land</option></select></label>
+        <label>E-Mail*<input id="lo-mail" type="email" autocomplete="email" required></label>
+        <label>Telefon<input id="lo-tel" type="tel" autocomplete="tel"></label>
+      </div>
+      <label>Anmerkung<textarea id="lo-msg" rows="2"></textarea></label>
+      <div class="decl warn"><b>Diese Erklärung ist unverbindlich.</b> Sie ist kein Vertrag und begründet keine Pflicht zu kaufen, zu mieten oder zu zahlen. Sie kann jederzeit formlos per Mail an velulock@gmail.com zurückgenommen werden.</div>
+      <p class="hint" style="color:var(--tx)">Mit Ihrer Erklärung zeigen wir Förderstellen, Partnern und möglichen Investoren, dass Imkerinnen und Imker eine selektive Falle brauchen. Wir verwenden Ihre Angaben nur für das Projekt VeluLock und geben sie nicht zu Werbezwecken weiter.</p>
+      <fieldset><legend>Wie dürfen wir Ihre Erklärung zeigen?*</legend>
+        <label class="chk"><input type="radio" name="zeigen" id="lo-z1" value="mit Name und Imkerei/Organisation" required> mit Name und Imkerei/Organisation</label>
+        <label class="chk"><input type="radio" name="zeigen" id="lo-z2" value="nur anonym"> nur anonym, zum Beispiel „Imkerei aus Baden, 40 Völker“</label>
+      </fieldset>
+      <label class="chk"><input id="lo-ds" type="checkbox" required> Ich bin einverstanden, dass VeluLock Protect meine Angaben zu diesem Zweck speichert und mich dazu per Mail kontaktiert. Einwilligung widerrufbar an velulock@gmail.com. <a href="datenschutz.html#absicht">Datenschutzerklärung</a>*</label>
+      <div class="g2">
+        <label>Ort, Datum*<input id="lo-ortdatum" required></label>
+        <label>Unterschrift: vollständiger Name*<input id="lo-sig" required class="sig"></label>
+      </div>
+      <p class="hint">Ihr getippter vollständiger Name gilt als Unterschrift.</p>
+      <input id="lo-hp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button type="submit">Absichtserklärung absenden</button>
+      <p class="st" role="status"></p>
+    </form>
+    <form id="p-up" class="lf" role="tabpanel" aria-labelledby="t-up" hidden>
+      <p class="hint">Lieber auf Papier? Laden Sie die Vorlage herunter, unterschreiben Sie sie und laden Sie einen Scan oder ein Handyfoto hoch.</p>
+      <a class="btn b2" href="absichtserklaerung.pdf" download>Vorlage herunterladen (PDF)</a>
+      <div class="g2">
+        <label>Vor- und Nachname*<input id="lu-name" autocomplete="name" required></label>
+        <label>E-Mail*<input id="lu-mail" type="email" autocomplete="email" required></label>
+      </div>
+      <label>Unterschriebene Erklärung (PDF oder Foto, max. 8 MB)*<input id="lu-file" type="file" accept="application/pdf,image/jpeg,image/png,image/heic,image/webp" required></label>
+      <input id="lu-hp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button type="submit">Hochladen und absenden</button>
+      <p class="st" role="status"></p>
+    </form>
+    <p class="draft">Lieber per Mail? Schicken Sie die unterschriebene Vorlage an velulock@gmail.com. Ihre Angaben gehen per E-Mail an das VeluLock-Team, Details in der <a href="datenschutz.html#absicht">Datenschutzerklärung</a>.</p>
+  </div>
+</div></section>
+
 <section class="ct" id="kontakt"><div class="w">
   <div>
     <h2>Seien Sie beim Start dabei</h2>
@@ -286,6 +373,37 @@ footer img{height:36px;filter:invert(1)}
   const rv=document.querySelectorAll('.rv');
   if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.15});rv.forEach(el=>io.observe(el));}
   else rv.forEach(el=>el.classList.add('in'));
+}
+
+{
+  const ENDPOINT='https://script.google.com/macros/s/AKfycbzT7O6ThyVvXs-EAdIAS55J9y4gy2KxFosaBHIDdXLJddC725J86hS4TOVmmMSd63q3/exec'; // Web-App-URL des Apps Script (endet auf /exec)
+  const tabs=[['t-on','p-on'],['t-up','p-up']];
+  tabs.forEach(([t,p])=>document.getElementById(t).addEventListener('click',()=>tabs.forEach(([t2,p2])=>{const on=t2===t;document.getElementById(t2).setAttribute('aria-selected',on);document.getElementById(p2).hidden=!on;})));
+  const v=id=>document.getElementById(id).value.trim();
+  const toB64=f=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]);r.onerror=rej;r.readAsDataURL(f);});
+  async function send(form,data){
+    const st=form.querySelector('.st'),btn=form.querySelector('button[type=submit]');
+    st.className='st';
+    if(!ENDPOINT){st.textContent='Die Online-Übermittlung wird gerade eingerichtet. Bitte schicken Sie Ihre Erklärung an velulock@gmail.com.';st.classList.add('err');return;}
+    btn.disabled=true;st.textContent='Wird gesendet …';
+    try{
+      const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)});
+      const j=await r.json();
+      if(!j.ok)throw new Error(j.fehler||'Fehler');
+      st.textContent='Vielen Dank! Ihre Absichtserklärung ist bei uns angekommen.';st.classList.add('ok');form.reset();
+    }catch(e){st.textContent='Das hat nicht geklappt ('+e.message+'). Bitte schicken Sie die Erklärung an velulock@gmail.com.';st.classList.add('err');}
+    btn.disabled=false;
+  }
+  {const od=document.getElementById('lo-ortdatum');const t=new Date();od.placeholder='z. B. Münster, '+t.toLocaleDateString('de-DE');}
+  document.getElementById('lo-plzort').addEventListener('change',e=>{const od=document.getElementById('lo-ortdatum');if(!od.value){const ort=e.target.value.replace(/^\d+\s*/,'');if(ort)od.value=ort+', '+new Date().toLocaleDateString('de-DE');}});
+  document.getElementById('p-on').addEventListener('submit',e=>{e.preventDefault();
+    const z=document.querySelector('input[name=zeigen]:checked');
+    send(e.target,{art:'online',preis:v('lo-preis'),anzahl:v('lo-anzahl'),einsatz:v('lo-einsatz'),pilot:document.getElementById('lo-pilot').checked,name:v('lo-name'),organisation:v('lo-org'),rolle:v('lo-rolle'),voelker:v('lo-voelker'),plzort:v('lo-plzort'),land:v('lo-land'),email:v('lo-mail'),telefon:v('lo-tel'),nachricht:v('lo-msg'),zeigen:z?z.value:'',datenschutz:document.getElementById('lo-ds').checked,ortdatum:v('lo-ortdatum'),unterschrift:v('lo-sig'),website:v('lo-hp')});});
+  document.getElementById('p-up').addEventListener('submit',async e=>{e.preventDefault();
+    const f=document.getElementById('lu-file').files[0],st=e.target.querySelector('.st');
+    if(!f)return;
+    if(f.size>8*1024*1024){st.className='st err';st.textContent='Die Datei ist größer als 8 MB. Bitte ein kleineres Foto wählen.';return;}
+    send(e.target,{art:'upload',name:v('lu-name'),email:v('lu-mail'),website:v('lu-hp'),datei:{name:f.name,typ:f.type||'application/pdf',inhalt:await toB64(f)}});});
 }
 {
   const f=document.getElementById('f');
